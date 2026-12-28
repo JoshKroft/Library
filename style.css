@@ -5,12 +5,25 @@
     font-family:sans-serif;
 }
 
+@font-face {
+    font-family: 'Roboto Bk';
+    src: url('fonts/Roboto-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 .header-container {
     background-color: green;
     display: flex;
     justify-content: space-between;
-    padding: 32px;
+    padding: calc((2.5vw + 2.5vh)/2) calc((5vw + 5vh)/2);
     color: white;
+}
+
+.left-side {
+    font-size: 2rem;
+    font-family: 'Roboto Bk', sans-serif;
 }
 
 .form-container {
