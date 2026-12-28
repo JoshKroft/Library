@@ -13,6 +13,8 @@
 //     }
 // }
 
+const book = document.querySelector(".book-container")
+
 const myLibrary = [];
 
 function Book(title, author, pages, read) {
@@ -24,5 +26,5 @@ function Book(title, author, pages, read) {
 }
 
 function addBookToLibrary() {
-    
+    // Do stuff
 }
