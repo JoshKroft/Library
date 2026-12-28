@@ -14,9 +14,10 @@
 }
 
 .header-container {
-    background-color: green;
+    background-color: rgb(145, 199, 145);
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: calc((2.5vw + 2.5vh)/2) calc((5vw + 5vh)/2);
     color: white;
 }
