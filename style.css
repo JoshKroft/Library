@@ -12,3 +12,15 @@
     padding: 32px;
     color: white;
 }
+
+.form-container {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+#new-book-form {
+    justify-content: center;
+    align-items: center;
+    grid-column: 1;
+}
+
