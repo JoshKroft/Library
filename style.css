@@ -48,3 +48,19 @@
     justify-content: center;
 }
 
+#add-book-button {
+    background-color: rgb(145, 199, 145);
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+    outline: 4px solid white;
+    padding: 0.5em;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+#add-book-button:hover {
+    background-color: darkgreen;
+    transform: scale(1.03);
+}
