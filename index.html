@@ -25,30 +25,32 @@
         </div>
     </section>
 
-    <dialog id="form-dialog" popover>
-        <form id="new-book-form"">
+    <dialog id="form-dialog" open>
+        <div class="form-title">Add a new Book!</div>
+        <hr>
+        <form id="new-book-form" >
             <div class="title-form">
-                <label for="title">Title</label>
-                <input type="text" id="title">
+                <label for="title">Title*</label>
+                <input type="text" id="title" placeholder="The Hobbit" required>
             </div>
 
             <div class="author-form">
-                <label for="author">Author</label>
-                <input type="text" id="author">
+                <label for="author">Author*</label>
+                <input type="text" id="author" placeholder="J. R. R. Tolkien" required>
             </div>
 
             <div class="pages-form">
-                <label for="pages">Pages</label>
-                <input type="text" id="pages">
+                <label for="pages">Pages*</label>
+                <input type="number" id="pages" placeholder="300" required>
             </div>
 
             <div class="read-form">
-                <label for="read">Read</label>
+                <label for="read">I've Read This Already</label>
                 <input type="checkbox" id="read">
             </div>
 
             <div class="submit-form">
-                <input type="submit" value="Add Book">
+                <button type="submit">Add Book</button>
             </div>
         </form>
     </dialog>
