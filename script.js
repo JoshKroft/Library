@@ -13,7 +13,7 @@
 //     }
 // }
 
-const book = document.querySelector(".book-container");
+const bookDisplay = document.querySelector(".book-display");
 
 const myLibrary = [];
 
@@ -29,3 +29,24 @@ function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book);
 }
+
+function displayBook() {
+    
+    myLibrary.forEach((book) => {
+        const card = document.createElement("article");
+        card.classList.add("book-card")
+
+        const title = document.createElement("h2")
+        title.textContent = book.title;
+
+        const details = document.createElement("p");
+        details.textContent = `written by${book.author}, ${book.pages} pages ${book.read ? "Read" : "Not read yet"}`;
+
+        card.append(title, details);
+        bookDisplay.append(card);
+    });
+}
+
+addBookToLibrary("The Hobbit", "J. R. R. Tolkien", 300, "read")
+
+displayBook();
