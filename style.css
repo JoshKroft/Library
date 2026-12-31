@@ -13,6 +13,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Paper Book';
+    src: url('fonts/PaperBookRegular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 .header-container {
     background-color: rgb(145, 199, 145);
     display: flex;
@@ -135,13 +143,29 @@ input[type="text"], input[type="number"]  {
 
 .book-display {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 250px));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 1rem;
     padding: 1.5rem;
 }
 
 .book-card {
     padding: 1rem;
-    background-color: darkolivegreen;
+    background-color: rgb(195, 235, 127);
     border-radius: 12px;
+    height: 200px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+}
+
+.book-card h2 {
+    margin-bottom: 0.5em;
+    font-size: 2.3rem;
+}
+
+.book-card * {
+    font-family: 'Paper Book';
+}
+
+.book-card p,
+.book-card div {
+    font-size: 1.5rem;
 }

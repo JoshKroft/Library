@@ -40,9 +40,19 @@ function displayBook() {
         title.textContent = book.title;
 
         const details = document.createElement("p");
-        details.textContent = `written by${book.author}, ${book.pages} pages ${book.read ? "Read" : "Not read yet"}`;
+        details.textContent = `written by ${book.author}`;
+        
+        const pages = document.createElement("p");
+        pages.textContent = `contains ${book.pages} pages`;
 
-        card.append(title, details);
+        const read = document.createElement("div");
+        if (book.read == "read") {
+            read.textContent = `You've read this`;
+        } else {
+            read.textContent = `Not Read Yet`;
+        }
+
+        card.append(title, details, pages, read);
         bookDisplay.append(card);
     });
 }
