@@ -24,6 +24,10 @@ function Book(title, author, pages, read) {
     this.id = crypto.randomUUID();
 }
 
+Book.prototype.toggleRead = function toggle() {
+    this.read = !this.read;
+}
+
 function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book);
@@ -56,19 +60,25 @@ function displayBook() {
         const remove = document.createElement("button")
         remove.textContent = `Delete`;
         
-        remove.addEventListener('click', (event) => {
-            const card = event.currentTarget.closest('.book-card');
+        remove.addEventListener('click', () => {
             const bookId = card.dataset.id;
 
             const index = myLibrary.findIndex((book) => book.id === bookId)
             if (index !== -1) {
                 myLibrary.splice(index, 1);
             }
-
             displayBook();
         })
 
-        card.append(title, details, pages, read, remove);
+        const toggle = document.createElement("button")
+        toggle.textContent = `Read`;
+
+        toggle.addEventListener('click', () => {
+            book.toggleRead();
+            displayBook();
+        })
+
+        card.append(title, details, pages, read, remove, toggle);
         bookDisplay.append(card);
     });
 }
