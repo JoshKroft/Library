@@ -46,7 +46,7 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) scale(0.9);
     margin: 0;
 }
 
@@ -141,6 +141,10 @@ input[type="text"], input[type="number"]  {
     margin-top: 5px;
 }
 
+input::placeholder {
+    font-size: 1.2rem;
+}
+
 .book-display {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -153,7 +157,6 @@ input[type="text"], input[type="number"]  {
     background-color: rgb(195, 235, 127);
     border-radius: 12px;
     height: 200px;
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
 }
 
 .book-card h2 {
@@ -162,7 +165,7 @@ input[type="text"], input[type="number"]  {
 }
 
 .book-card * {
-    font-family: 'Paper Book';
+    font-family: 'Paper Book', sans-serif;
 }
 
 .book-card p,
