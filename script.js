@@ -35,6 +35,7 @@ function displayBook() {
     myLibrary.forEach((book) => {
         const card = document.createElement("article");
         card.classList.add("book-card")
+        card.dataset.id = book.id;
 
         const title = document.createElement("h2")
         title.textContent = book.title;
@@ -52,7 +53,22 @@ function displayBook() {
             read.textContent = `Not Read Yet`;
         }
 
-        card.append(title, details, pages, read);
+        const remove = document.createElement("button")
+        remove.textContent = `Delete`;
+        
+        remove.addEventListener('click', (event) => {
+            const card = event.currentTarget.closest('.book-card');
+            const bookId = card.dataset.id;
+
+            const index = myLibrary.findIndex((book) => book.id === bookId)
+            if (index !== -1) {
+                myLibrary.splice(index, 1);
+            }
+
+            displayBook();
+        })
+
+        card.append(title, details, pages, read, remove);
         bookDisplay.append(card);
     });
 }
