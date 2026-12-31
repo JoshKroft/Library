@@ -48,5 +48,7 @@ function displayBook() {
 }
 
 addBookToLibrary("The Hobbit", "J. R. R. Tolkien", 300, "read")
+addBookToLibrary("Sohpie's World", "Jostein Gaarder", 544, "read")
+addBookToLibrary("Man's Search for Meaning", "Frankl Viktor", 184, "read")
 
 displayBook();

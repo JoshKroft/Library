@@ -132,3 +132,16 @@ input[type="text"], input[type="number"]  {
     outline: 2px solid black;
     margin-top: 5px;
 }
+
+.book-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 250px));
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.book-card {
+    padding: 1rem;
+    background-color: darkolivegreen;
+    border-radius: 12px;
+}
