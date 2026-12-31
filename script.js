@@ -12,9 +12,8 @@
 //         }
 //     }
 // }
-
 const bookDisplay = document.querySelector(".book-display");
-
+const newBookForm = document.querySelector('#new-book-form');
 const myLibrary = [];
 
 function Book(title, author, pages, read) {
@@ -31,7 +30,8 @@ function addBookToLibrary(title, author, pages, read) {
 }
 
 function displayBook() {
-    
+    bookDisplay.replaceChildren();
+
     myLibrary.forEach((book) => {
         const card = document.createElement("article");
         card.classList.add("book-card")
@@ -46,7 +46,7 @@ function displayBook() {
         pages.textContent = `contains ${book.pages} pages`;
 
         const read = document.createElement("div");
-        if (book.read == "read") {
+        if (book.read) {
             read.textContent = `You've read this`;
         } else {
             read.textContent = `Not Read Yet`;
@@ -57,8 +57,27 @@ function displayBook() {
     });
 }
 
-addBookToLibrary("The Hobbit", "J. R. R. Tolkien", 300, "read")
-addBookToLibrary("Sohpie's World", "Jostein Gaarder", 544, "read")
-addBookToLibrary("Man's Search for Meaning", "Frankl Viktor", 184, "read")
+addBookToLibrary("The Hobbit", "J. R. R. Tolkien", 300, true)
+addBookToLibrary("Sohpie's World", "Jostein Gaarder", 544, true)
+addBookToLibrary("Man's Search for Meaning", "Frankl Viktor", 184, true)
 
 displayBook();
+
+const dialog = document.querySelector("#form-dialog")
+
+newBookForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const title = document.querySelector('#title').value.trim();
+    const author = document.querySelector('#author').value.trim();
+    const pages = Number(document.querySelector('#pages').value);
+    const read = document.querySelector('#read').checked;
+
+    addBookToLibrary(title, author, pages, read);
+    displayBook();
+    newBookForm.reset();
+    dialog.hidePopover();
+});
+
+
+
