@@ -58,7 +58,13 @@ function displayBook() {
         }
 
         const remove = document.createElement("button")
-        remove.textContent = `Delete`;
+        const removeIcon = document.createElement("img");
+        removeIcon.src = "icons/trash-can.svg";
+        removeIcon.alt = "Remove Book";
+        removeIcon.width = 30;
+        removeIcon.height = 30;
+        remove.classList.add("remove-button");
+        remove.append(removeIcon);
         
         remove.addEventListener('click', () => {
             const bookId = card.dataset.id;
@@ -71,14 +77,29 @@ function displayBook() {
         })
 
         const toggle = document.createElement("button")
-        toggle.textContent = `Read`;
+        const toggleIcon = document.createElement("img");
+
+        if (book.read) {
+            toggleIcon.src = "icons/book-open-blank-variant-outline.svg";
+        } else {
+            toggleIcon.src = "icons/book-outline.svg";
+        }
+        toggleIcon.alt = "Toggle Read Status";
+        toggleIcon.width = 30;
+        toggleIcon.height = 30;
+        toggle.classList.add("toggle-button");
+        toggle.append(toggleIcon);
 
         toggle.addEventListener('click', () => {
             book.toggleRead();
             displayBook();
         })
 
-        card.append(title, details, pages, read, remove, toggle);
+        const actions = document.createElement("div");
+        actions.classList.add("card-actions");
+        actions.append(remove, toggle);
+
+        card.append(title, details, pages, read, actions);
         bookDisplay.append(card);
     });
 }

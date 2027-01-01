@@ -153,6 +153,8 @@ input::placeholder {
 }
 
 .book-card {
+    display: flex;
+    flex-direction: column;
     padding: 1rem;
     background-color: rgb(195, 235, 127);
     border-radius: 12px;
@@ -171,4 +173,44 @@ input::placeholder {
 .book-card p,
 .book-card div {
     font-size: 1.5rem;
+}
+
+.remove-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    align-self: flex-start;
+    background-color: red;
+    border-radius: 25%;
+    width: 40px;
+    height: 40px;
+}
+
+.toggle-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    align-self: flex-end;
+    border-radius: 25%;
+    background-color: green;
+    width: 40px;
+    height: 40px;
+}
+
+.remove-button:hover {
+    background-color: darkred;
+}
+
+.toggle-button:hover {
+    background-color: darkgreen;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
 }
